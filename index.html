@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full-Stack App (Student Build)</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Full-Stack App</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        <!-- Left nav links -->
+        <ul class="navbar-nav me-auto"></ul>
+
+        <!-- Right nav links -->
+        <ul class="navbar-nav ms-auto" id="auth-links">
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('login-section')">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('register')">Register</a>
+          </li>
+        </ul>
+
+        <!-- User dropdown (logged in) -->
+        <ul class="navbar-nav ms-auto align-items-center" style="display:none;" id="user-dropdown">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="dropdownUser">
+              <span id="username">Username</span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+              <li><a class="dropdown-item" href="#" onclick="showSection('profile')">Profile</a></li>
+
+              <!-- Admin-only links -->
+              <li class="role-admin" style="display:none;">
+                <a class="dropdown-item" href="#" onclick="showSection('employees')">Employees</a>
+              </li>
+              <li class="role-admin" style="display:none;">
+                <a class="dropdown-item" href="#" onclick="showSection('departments')">Departments</a>
+              </li>
+              <li class="role-admin" style="display:none;">
+                <a class="dropdown-item" href="#" onclick="showSection('accounts')">Accounts</a>
+              </li>
+
+              <li><a class="dropdown-item" href="#" onclick="showSection('requests')">My Requests</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Sections -->
+  <main class="container mt-5">
+
+    <!-- Home -->
+    <section id="home">
+      <h1 class="text-center">Welcome to Full-Stack App</h1>
+      <p class="text-center text-muted">Bootstrap 5 + Custom CSS + JavaScript</p>
+    </section>
+
+    <!-- Register -->
+    <section id="register" style="display:none;">
+      <h2 class="text-center mb-4">Register Account</h2>
+      <form class="mx-auto" style="max-width: 400px;" id="registerForm">
+        <div class="mb-3">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" class="form-control" id="firstName" required />
+        </div>
+        <div class="mb-3">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="lastName" required />
+        </div>
+        <div class="mb-3">
+          <label for="regEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="regEmail" required />
+        </div>
+        <div class="mb-3">
+          <label for="regPassword" class="form-label">Password</label>
+          <input type="password" class="form-control" id="regPassword" required />
+        </div>
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-success">Sign Up</button>
+          <button type="button" class="btn btn-secondary" onclick="showSection('home')">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Verify Email -->
+    <section id="verify-email" style="display:none;">
+      <h2 class="text-center mb-4">Verify Email</h2>
+      <p class="text-center">Please check your email to verify your account.</p>
+      <div class="text-center mt-4">
+        <button class="btn btn-primary" onclick="showSection('login-section')">Go to Login</button>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="login-section" style="display:none;">
+      <h2 class="text-center mb-4">Login</h2>
+      <form class="mx-auto" style="max-width: 400px;" id="loginForm">
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="loginEmail" required />
+        </div>
+        <div class="mb-3">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input type="password" class="form-control" id="loginPassword" required />
+        </div>
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-secondary" onclick="showSection('home')">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" style="display:none;">
+      <h2>Profile</h2>
+      <p>Welcome, <span id="profileName"></span>!</p>
+      <p>Email: <span id="profileEmail"></span></p>
+      <p>Role: <span id="profileRole"></span></p>
+    </section>
+
+    <!-- Requests -->
+    <section id="requests" style="display:none;">
+      <h2>My Requests</h2>
+      <p>Here are your requests.</p>
+    </section>
+
+    <!-- Employees (Visible by default) -->
+    <section id="employees" class="role-admin">
+      <h2>Employees</h2>
+      <form id="employeeForm" style="max-width: 500px;">
+        <div class="mb-3">
+          <label for="employeeEmail" class="form-label">User Email</label>
+          <input type="email" id="employeeEmail" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="employeePosition" class="form-label">Position</label>
+          <input type="text" id="employeePosition" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="employeeDept" class="form-label">Department</label>
+          <input type="text" id="employeeDept" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="employeeHireDate" class="form-label">Hire Date</label>
+          <input type="date" id="employeeHireDate" class="form-control" required />
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="cancelEmployeeBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Departments -->
+    <section id="departments" class="role-admin" style="display:none;">
+      <h2>Departments</h2>
+      <p>Admin-only departments page.</p>
+    </section>
+
+    <!-- Accounts -->
+    <section id="accounts" class="role-admin" style="display:none;">
+      <h2>Accounts</h2>
+      <p>Admin-only accounts page.</p>
+    </section>
+
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
