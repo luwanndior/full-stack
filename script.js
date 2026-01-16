@@ -14,13 +14,15 @@ const profileSection = document.getElementById("profile");
 const adminDropdownItems = document.querySelectorAll(".role-admin");
 const logoutBtn = document.getElementById("logoutBtn");
 
-// Show/hide sections
+
+
+
 function showSection(sectionId) {
   document.querySelectorAll("main section").forEach(section => {
     section.style.display = section.id === sectionId ? "block" : "none";
   });
 
-  // If showing profile, populate it
+
   if(sectionId === "profile" && auth.isLoggedIn){
     profileSection.innerHTML = `
       <h2>Profile</h2>
@@ -31,7 +33,7 @@ function showSection(sectionId) {
   }
 }
 
-// Update UI
+
 function updateUI() {
   if (!auth.isLoggedIn) {
     authLinks.style.display = "flex";
@@ -51,7 +53,7 @@ function updateUI() {
   }
 }
 
-// Logout
+
 logoutBtn.addEventListener("click", () => {
   auth.isLoggedIn = false;
   auth.username = "";
@@ -60,28 +62,30 @@ logoutBtn.addEventListener("click", () => {
   updateUI();
 });
 
-// Register
+
 document.getElementById("registerForm").addEventListener("submit", e => {
   e.preventDefault();
   alert("Registered successfully! Please verify your email.");
   showSection("home");
 });
 
-// Login
+
 document.getElementById("loginForm").addEventListener("submit", e => {
   e.preventDefault();
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const password = document.getElementById("loginPassword").value;
 
-  // Only one admin
+ 
   if (email === "admin@example.com" && password === "admin123") {
     auth.isLoggedIn = true;
-    auth.username = "Admin";
+    auth.username = "Admin"; 
     auth.email = "admin@example.com";
     auth.role = "admin";
     updateUI();
-  } else if(email && password) {
-    // Any other user
+  
+  
+   } else if(email && password) {
+  
     auth.isLoggedIn = true;
     auth.username = email.split("@")[0];
     auth.email = email;
@@ -95,3 +99,5 @@ document.getElementById("loginForm").addEventListener("submit", e => {
 // Initial setup
 updateUI();
 showSection("home");
+
+

@@ -141,13 +141,41 @@
       </form>
     </section>
 
-    <!-- Profile -->
-    <section id="profile" style="display:none;">
-      <h2>Profile</h2>
-      <p>Welcome, <span id="profileName"></span>!</p>
-      <p>Email: <span id="profileEmail"></span></p>
-      <p>Role: <span id="profileRole"></span></p>
-    </section>
+  
+
+  <!-- Static Profile Display -->
+  <div id="profileDisplay">
+    <p>First Name: <span id="profileFirstName"></span></p>
+    <p>Last Name: <span id="profileLastName"></span></p>
+    <p>Email: <span id="profileEmail"></span></p>
+    <p>Role: <span id="profileRole"></span></p>
+    <button class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+  </div>
+
+  <!-- Edit Profile Form -->
+  <form id="editProfileForm" style="display:none; max-width: 400px;">
+    <div class="mb-3">
+      <label for="editFirstName" class="form-label">First Name</label>
+      <input type="text" id="editFirstName" class="form-control" required />
+      <div class="invalid-feedback" id="firstNameError"></div>
+    </div>
+
+    <div class="mb-3">
+      <label for="editLastName" class="form-label">Last Name</label>
+      <input type="text" id="editLastName" class="form-control" required />
+      <div class="invalid-feedback" id="lastNameError"></div>
+    </div>
+
+    <div class="mb-3">
+      <label for="editPassword" class="form-label">New Password (leave blank to keep current)</label>
+      <input type="password" id="editPassword" class="form-control" />
+      <div class="invalid-feedback" id="passwordError"></div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <button type="button" class="btn btn-secondary" id="cancelEditProfileBtn">Cancel</button>
+  </form>
+</section>
 
     <!-- Requests -->
     <section id="requests" style="display:none;">
@@ -183,11 +211,58 @@
       </form>
     </section>
 
-    <!-- Departments -->
     <section id="departments" class="role-admin" style="display:none;">
-      <h2>Departments</h2>
-      <p>Admin-only departments page.</p>
-    </section>
+  <h2>Departments</h2>
+
+  <!-- Add / Edit Department Form -->
+  <form id="departmentForm" style="max-width: 400px;">
+    <input type="hidden" id="editDeptIndex" />
+
+    <div class="mb-3">
+      <label class="form-label">Department Name</label>
+      <input type="text" id="deptName" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn btn-secondary" onclick="resetDeptForm()">Cancel</button>
+  </form>
+
+  <hr />
+
+  <!-- Departments Table -->
+ <section id="departments" class="role-admin" style="display:none;">
+  <h2>Departments</h2>
+
+  <!-- Department Form -->
+  <form id="departmentForm" style="max-width: 400px;">
+    <div class="mb-3">
+      <label class="form-label">Department Name</label>
+      <input type="text" id="deptName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Department Code</label>
+      <input type="text" id="deptCode" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Department</button>
+  </form>
+
+  <hr />
+
+  <!-- Departments List -->
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Code</th>
+      </tr>
+    </thead>
+    <tbody id="departmentsTable"></tbody>
+  </table>
+</section>
+
 
     <!-- Accounts -->
     <section id="accounts" class="role-admin" style="display:none;">
